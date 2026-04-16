@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhoneBook — Contacts</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">☎</span>
+        <span class="logo-text">PhoneBook</span>
+      </div>
+      <button class="btn-add-fab" id="openModalBtn" aria-label="Add Contact">
+        <span>+</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Search Bar -->
+  <section class="search-section">
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="searchInput" class="search-input" placeholder="Search by name…" autocomplete="off" />
+      <button class="clear-search" id="clearSearch" aria-label="Clear search">✕</button>
+    </div>
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="A-G">A–G</button>
+      <button class="filter-btn" data-filter="H-N">H–N</button>
+      <button class="filter-btn" data-filter="O-Z">O–Z</button>
+    </div>
+  </section>
+
+  <!-- Contact Count -->
+  <div class="contact-count" id="contactCount">Loading contacts…</div>
+
+  <!-- Contacts List -->
+  <main class="contacts-grid" id="contactsGrid">
+    <div class="loader" id="loader">
+      <div class="spinner"></div>
+      <p>Fetching contacts…</p>
+    </div>
+  </main>
+
+  <!-- Empty State -->
+  <div class="empty-state hidden" id="emptyState">
+    <div class="empty-icon">📭</div>
+    <p class="empty-title">No contacts found</p>
+    <p class="empty-sub">Try a different search or add a new contact</p>
+  </div>
+
+  <!-- Modal Overlay -->
+  <div class="modal-overlay hidden" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">New Contact</h2>
+        <button class="modal-close" id="closeModalBtn" aria-label="Close">✕</button>
+      </div>
+
+      <form id="contactForm" novalidate>
+        <input type="hidden" id="contactId" />
+
+        <div class="form-group">
+          <label for="nameInput">Full Name <span class="req">*</span></label>
+          <input type="text" id="nameInput" placeholder="e.g. Priya Sharma" autocomplete="name" />
+          <span class="field-error" id="nameError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="phoneInput">Phone Number <span class="req">*</span></label>
+          <input type="tel" id="phoneInput" placeholder="e.g. +91 98765 43210" autocomplete="tel" />
+          <span class="field-error" id="phoneError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="emailInput">Email Address</label>
+          <input type="email" id="emailInput" placeholder="e.g. priya@example.com" autocomplete="email" />
+          <span class="field-error" id="emailError"></span>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="submitBtn">Save Contact</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div class="modal-overlay hidden" id="deleteOverlay" role="dialog" aria-modal="true">
+    <div class="modal modal-sm">
+      <div class="delete-icon">🗑</div>
+      <h3 class="delete-title">Delete Contact?</h3>
+      <p class="delete-sub" id="deleteContactName">This will permanently remove the contact.</p>
+      <div class="form-actions">
+        <button class="btn btn-secondary" id="cancelDeleteBtn">Cancel</button>
+        <button class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
